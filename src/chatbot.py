@@ -17,7 +17,7 @@ def load_invoices(path: str) -> List[Dict[str, Any]]:
 
 def answer_with_rules(question: str, invoices: List[Dict[str, Any]]) -> str:
 	q = question.lower()
-	# Simple rule: due in next 7 days
+	
 	if "due" in q and ("next 7 days" in q or "next seven days" in q):
 		today = dt.date.today()
 		in_7 = today + dt.timedelta(days=7)
@@ -33,9 +33,9 @@ def answer_with_rules(question: str, invoices: List[Dict[str, Any]]) -> str:
 			if today <= d <= in_7:
 				count += 1
 		return f"{count} invoices are due in the next 7 days."
-	# Simple rule: total value for a vendor
+	
 	if "total" in q and ("from" in q or "for" in q):
-		# naive vendor extract after "from" or "for"
+		
 		vendor = None
 		for token in ["from", "for"]:
 			if token in q:
