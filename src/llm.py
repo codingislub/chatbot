@@ -45,12 +45,11 @@ def extract_invoice_fields_from_image(image_url: str) -> Dict[str, Any]:
 	)
 
 	content = resp.choices[0].message.content
-	# The SDK returns a JSON string when response_format=json_object
-	# Safely evaluate via json module
+	
 	import json
 	try:
 		data = json.loads(content)
-		# normalize keys
+		
 		return {
 			"vendor": data.get("vendor"),
 			"invoice_number": data.get("invoice_number"),
